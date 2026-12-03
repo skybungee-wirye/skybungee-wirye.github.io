@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>스카이번지앤바레</title>
+<style>
+  :root {
+    --bg: #FFFDF9;
+    --surface: #FFFFFF;
+    --surface-soft: #FFF5EE;
+    --surface-mint: #F0F9F6;
+    --ink: #1E293B;
+    --ink-muted: #5B677A;
+    --accent: #E86242;
+    --accent-dark: #CC4B2C;
+    --navy: #1E3A5F;
+    --gold: #F59E0B;
+    --border: #EFE5DC;
+    --radius: 20px;
+    --shadow: 0 10px 30px rgba(30, 41, 59, 0.06);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    padding-bottom: calc(92px + env(safe-area-inset-bottom));
+  }
+
+  .preview-banner {
+    background: var(--navy);
+    color: #fff;
+    font-size: 13px;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .preview-banner a {
+    color: #FDE68A;
+    font-weight: 700;
+    text-decoration: underline;
+    white-space: nowrap;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 253, 249, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    gap: 12px;
+  }
+  .brand {
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--navy);
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+  }
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: inline-block;
+  }
+  .nav-links {
+    display: none;
+    gap: 22px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .nav-links a {
+    color: var(--ink-muted);
+    text-decoration: none;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    background: var(--accent);
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 36px 0 28px;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    align-items: center;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface-soft);
+    color: var(--accent-dark);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 5.2vw, 44px);
+    line-height: 1.24;
+    letter-spacing: -0.03em;
+    color: var(--navy);
+    margin-bottom: 14px;
+    font-weight: 800;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub {
+    color: var(--ink-muted);
+    font-size: 16px;
+    margin-bottom: 22px;
+    max-width: 520px;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 14px 20px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(232, 98, 66, 0.25);
+  }
+  .btn-secondary {
+    background: #fff;
+    color: var(--navy);
+    border: 1.5px solid var(--border);
+  }
+  .hero-photo-card {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    background: #eee;
+    aspect-ratio: 4 / 3;
+  }
+  .hero-photo-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .hero-float {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    padding: 12px 14px;
+    border-radius: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-float strong { font-size: 14px; color: var(--navy); display: block; }
+  .hero-float span { font-size: 12px; color: var(--ink-muted); }
+  .hero-float-price {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 6px 10px;
+    border-radius: 10px;
+    white-space: nowrap;
+  }
+
+  /* Section common */
+  section { padding: 34px 0; }
+  .sec-head { margin-bottom: 20px; }
+  .sec-kicker {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .sec-title {
+    font-size: clamp(22px, 4vw, 30px);
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -0.02em;
+  }
+  .sec-desc {
+    color: var(--ink-muted);
+    font-size: 14px;
+    margin-top: 6px;
+  }
+
+  /* Pricing Cards */
+  .price-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .price-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+    position: relative;
+  }
+  .price-card.featured {
+    border-color: var(--accent);
+    background: linear-gradient(180deg, #FFF7F4 0%, #FFFFFF 48%);
+  }
+  .tag-pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--surface-soft);
+    color: var(--accent-dark);
+    margin-bottom: 10px;
+  }
+  .price-card.featured .tag-pill {
+    background: var(--accent);
+    color: #fff;
+  }
+  .price-name { font-size: 18px; font-weight: 800; color: var(--navy); }
+  .price-amount {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--accent);
+    margin: 6px 0 8px;
+    letter-spacing: -0.02em;
+  }
+  .price-amount small {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    text-decoration: line-through;
+    margin-right: 6px;
+  }
+  .price-list {
+    list-style: none;
+    font-size: 14px;
+    color: var(--ink-muted);
+    display: grid;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .price-list li::before {
+    content: "✓ ";
+    color: var(--accent);
+    font-weight: 800;
+  }
+
+  /* Programs Tabs */
+  .tabs {
+    display: inline-flex;
+    background: #F3ECE5;
+    padding: 4px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    gap: 4px;
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    padding: 9px 16px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .tab-btn.active {
+    background: #fff;
+    color: var(--navy);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .prog-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .prog-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .prog-card img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+  }
+  .prog-body { padding: 18px; }
+  .prog-body h3 { font-size: 18px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+  .prog-body p { font-size: 14px; color: var(--ink-muted); }
+  .prog-meta {
+    margin-top: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent-dark);
+  }
+
+  /* 3-Step First Visit */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .step-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 18px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .step-num {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--navy);
+    color: #fff;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .step-card h4 { font-size: 16px; color: var(--navy); margin-bottom: 4px; }
+  .step-card p { font-size: 13.5px; color: var(--ink-muted); }
+
+  /* Director Box */
+  .director-box {
+    background: var(--surface-mint);
+    border: 1px solid #D5ECE3;
+    border-radius: 22px;
+    padding: 24px;
+    display: grid;
+    gap: 12px;
+  }
+  .director-box h3 { font-size: 20px; color: var(--navy); font-weight: 800; }
+  .director-box p { font-size: 14.5px; color: var(--ink); }
+  .director-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .director-tags span {
+    background: #fff;
+    border: 1px solid #CBE5DB;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #1F5B48;
+  }
+
+  /* FAQ */
+  .faq-list { display: grid; gap: 10px; }
+  details.faq-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px 18px;
+  }
+  details.faq-item summary {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--navy);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  details.faq-item summary::after {
+    content: "+";
+    font-size: 18px;
+    color: var(--accent);
+    font-weight: 800;
+  }
+  details.faq-item[open] summary::after { content: "−"; }
+  details.faq-item p {
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--ink-muted);
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+  }
+
+  /* Location */
+  .info-card {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 24px;
+    padding: 26px;
+    display: grid;
+    gap: 16px;
+  }
+  .info-row { font-size: 14.5px; color: #E2E8F0; }
+  .info-row strong { color: #fff; display: inline-block; min-width: 72px; }
+  .info-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .info-links a {
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    text-decoration: none;
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  /* Sticky Bottom Bar */
+  .bottom-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border);
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  }
+  .bottom-bar-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .bottom-bar a {
+    text-align: center;
+    padding: 12px 10px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .bb-talk { background: #03C75A; color: #fff; }
+  .bb-book { background: var(--accent); color: #fff; }
+
+  @media (min-width: 760px) {
+    .nav-links { display: flex; }
+    .hero-grid { grid-template-columns: 1.1fr 0.9fr; gap: 36px; }
+    .price-grid { grid-template-columns: repeat(3, 1fr); }
+    .prog-grid { grid-template-columns: repeat(2, 1fr); }
+    .steps-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+
+<header>
+  <div class="container nav-inner">
+    <a href="#" class="brand"><span class="brand-dot"></span>스카이번지앤바레</a>
+    <nav class="nav-links">
+      <a href="#pricing">체험·특강 가격</a>
+      <a href="#programs">수업 안내</a>
+      <a href="#first-visit">첫 방문 안내</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <a href="#location">오시는 길</a>
+    </nav>
+    <a href="https://booking.naver.com/booking/6/bizes/1792180" class="nav-cta">네이버 예약</a>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="badge">📍 성남 위례 · 무용과 원장 직강 · 지하주차장 2시간 무료</div>
+        <h1>아이 성장부터 4060 건강까지,<br><span>관절 편한</span> 위례 바레·번지</h1>
+        <p class="hero-sub">
+          무용과 출신 원장이 한 분 한 분의 자세와 호흡을 직접 봅니다.<br>
+          처음 오시는 분도, 유연성이 부족한 아이도 부담 없이 시작할 수 있어요.
+        </p>
+        <div class="hero-actions">
+          <a href="https://booking.naver.com/booking/6/bizes/1792180" class="btn btn-primary">지금 체험·특강 예약하기</a>
+          <a href="https://talk.naver.com/WTB7JG8" class="btn btn-secondary">네이버 톡톡 문의</a>
+        </div>
+      </div>
+
+      <div class="hero-photo-card">
+        <img src="images/place_news_adult_barre.jpg" alt="스카이번지앤바레 성인 바레 수업">
+        <div class="hero-float">
+          <div>
+            <strong>12월 방학 전 키즈 1+1 체험</strong>
+            <span>혼자 2과목 또는 친구·자매 2인 함께</span>
+          </div>
+          <div class="hero-float-price">30,000원</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="sec-head">
+      <div class="sec-kicker">Transparent Pricing</div>
+      <h2 class="sec-title">가격을 투명하게 공개합니다</h2>
+      <p class="sec-desc">부담 없이 먼저 경험해 보시고, 아이와 내 몸에 맞는지 직접 느껴 보세요.</p>
+    </div>
+
+    <div class="price-grid">
+      <div class="price-card">
+        <span class="tag-pill">가볍게 한 번</span>
+        <div class="price-name">1과목 체험 수업</div>
+        <div class="price-amount">25,000원</div>
+        <ul class="price-list">
+          <li>키즈번지 / 키즈플라잉 중 1과목 선택</li>
+          <li>소그룹 원장 직강 50분 수업</li>
+          <li>처음 오시는 분도 동작 1:1 세팅</li>
+        </ul>
+      </div>
+
+      <div class="price-card featured">
+        <span class="tag-pill">🔥 12월 가장 인기</span>
+        <div class="price-name">1+1 체험 (2과목 / 2인)</div>
+        <div class="price-amount">30,000원</div>
+        <ul class="price-list">
+          <li>혼자서 번지 1회 + 플라잉 1회 비교 체험</li>
+          <li>또는 친구·자매 2인이 함께 1인 15,000원</li>
+          <li>아이에게 딱 맞는 수업을 고르기 좋아요</li>
+        </ul>
+      </div>
+
+      <div class="price-card">
+        <span class="tag-pill">12/12까지 선등록 할인</span>
+        <div class="price-name">2027 겨울방학 특강 (15회)</div>
+        <div class="price-amount"><small>370,000원</small>330,000원~</div>
+        <ul class="price-list">
+          <li>2027.1.4 ~ 2.25 (주 2회 · 총 15회)</li>
+          <li>12/12 선등록 2만 원 + 동반 2만 원(최대 4만 할인)</li>
+          <li>체험 없이 바로 특강 등록도 가능</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMS -->
+  <section id="programs">
+    <div class="sec-head">
+      <div class="sec-kicker">Programs</div>
+      <h2 class="sec-title">우리 가족에게 맞는 수업</h2>
+      <p class="sec-desc">키즈 성장기 수업과 성인(4060 환영) 맞춤 수업을 함께 운영합니다.</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="filterProg('all', this)">전체 보기</button>
+      <button class="tab-btn" onclick="filterProg('kids', this)">키즈 수업</button>
+      <button class="tab-btn" onclick="filterProg('adult', this)">성인(4060) 수업</button>
+    </div>
+
+    <div class="prog-grid" id="prog-grid">
+      <article class="prog-card" data-cat="kids">
+        <img src="images/place_news_kids_bungee.jpg" alt="키즈번지 수업">
+        <div class="prog-body">
+          <h3>키즈번지 (성장기 코어·밸런스)</h3>
+          <p>하네스의 탄성을 이용해 신나게 점프하면서 성장판 자극, 균형감각, 기초 체력을 자연스럽게 키워 줍니다.</p>
+          <div class="prog-meta">화·목·월·수·금 키즈반 / 겨울방학 특강 운영</div>
+        </div>
+      </article>
+
+      <article class="prog-card" data-cat="kids">
+        <img src="images/place_news_kids_flying.jpg" alt="키즈플라잉요가 수업">
+        <div class="prog-body">
+          <h3>키즈플라잉요가 (자세·유연성)</h3>
+          <p>해먹에 매달리고 늘려 주며 책상·스마트폰으로 굽은 어깨와 거북목을 펴고 자신감을 길러 줍니다.</p>
+          <div class="prog-meta">유연성이 부족한 아이도 안전하게 단계별 진행</div>
+        </div>
+      </article>
+
+      <article class="prog-card" data-cat="adult">
+        <img src="images/place_news_adult_barre.jpg" alt="성인 바레 수업">
+        <div class="prog-body">
+          <h3>성인 바레 (근력·라인·자세 교정)</h3>
+          <p>발끝부터 머리끝까지 바르게 세우는 동작으로 속근육과 균형감을 잡습니다. 4060 입문자분들이 가장 좋아하시는 수업이에요.</p>
+          <div class="prog-meta">관절 무리 없이 코어 강화 · 소그룹 직강</div>
+        </div>
+      </article>
+
+      <article class="prog-card" data-cat="adult">
+        <img src="images/place_news_adult_bungee.jpg" alt="성인 번지요가 번지바레">
+        <div class="prog-body">
+          <h3>성인 번지요가 · 번지바레 · 점핑</h3>
+          <p>줄이 체중을 받쳐 주어 무릎·허리 부담은 줄이고, 유산소와 코어를 동시에 챙기는 스트레스 해소 수업입니다.</p>
+          <div class="prog-meta">오전반 · 저녁반 · 토요일 수업 운영</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- DIRECTOR -->
+  <section>
+    <div class="director-box">
+      <h3>"하루에 두 번 오시는 분들도 계실 만큼, 한 분 한 분 직접 봅니다."</h3>
+      <p>
+        서울예대 무용과 출신 원장이 직접 수업을 진행합니다. 같은 동작을 해도 어깨가 올라가 있는지,
+        허리에 힘이 들어가는지 직접 짚어 드리기 때문에 50·60대에 처음 운동을 시작하신 분도
+        자기 속도에 맞춰 안전하게 따라오실 수 있어요.
+      </p>
+      <div class="director-tags">
+        <span>무용과 원장 직강</span>
+        <span>4060 입문자 환영</span>
+        <span>소규모 맞춤 교정</span>
+        <span>지하주차장 2시간 무료</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIRST VISIT -->
+  <section id="first-visit">
+    <div class="sec-head">
+      <div class="sec-kicker">First Visit</div>
+      <h2 class="sec-title">처음 오셔도 전혀 걱정 마세요</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div>
+          <h4>편한 복장과 마음만 챙겨 오세요</h4>
+          <p>편한 운동복(레깅스·반팔 등)과 가벼운 마음만 준비하시면 됩니다. 수업 시작 10분 전 도착을 권장해요.</p>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div>
+          <h4>체형·컨디션 1:1 세팅</h4>
+          <p>하네스·해먹 높이와 탄성을 원장이 직접 맞춰 드려 무릎과 허리에 무리가 가지 않게 합니다.</p>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div>
+          <h4>내 속도로 즐기는 50분</h4>
+          <p>남들과 비교하지 않고 내 몸 상태에 맞춰 난이도를 조절해 드리니 끝나고 나면 개운함이 남아요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="sec-head">
+      <div class="sec-kicker">FAQ</div>
+      <h2 class="sec-title">많이 물어보시는 질문</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>운동이 처음이거나 50·60대인데 따라갈 수 있을까요?</summary>
+        <p>네! 스카이번지앤바레 성인반은 4060 입문자분들이 많이 다니세요. 원장이 옆에서 호흡과 자세를 직접 봐 드리며 동작 난이도를 맞춰 드립니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>번지피지오는 무릎이나 허리가 안 좋아도 괜찮나요?</summary>
+        <p>줄이 체중을 지탱해 주기 때문에 맨몸 유산소보다 관절 충격이 훨씬 적습니다. 불편한 부위가 있다면 수업 전 원장에게 꼭 말씀해 주세요.</p>
+      </details>
+      <details class="faq-item">
+        <summary>아이가 유연성이 없는데 키즈플라잉·키즈번지 괜찮을까요?</summary>
+        <p>유연하지 않아도 전혀 문제없습니다. 오히려 1+1 체험(30,000원)으로 두 가지를 다 해 보고 아이가 더 즐거워하는 수업을 고르시는 걸 추천해요.</p>
+      </details>
+      <details class="faq-item">
+        <summary>주차는 가능한가요?</summary>
+        <p>네, 이너매스 건물 지하주차장 2시간 무료 지원해 드립니다.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section id="location">
+    <div class="info-card">
+      <h2 style="font-size:22px; font-weight:800;">오시는 길 & 상담 안내</h2>
+      <div class="info-row"><strong>주소</strong> 경기도 성남시 수정구 위례동로 135-6 이너매스 206호 (더 제이마트 옆)</div>
+      <div class="info-row"><strong>운영시간</strong> 월~금 09:30~21:00 (휴게 13:00~14:00) / 토 10:30~17:00 / 일 휴무</div>
+      <div class="info-row"><strong>전화·문자</strong> 010-6556-9799</div>
+      <div class="info-links">
+        <a href="tel:01065569799">📞 전화 걸기</a>
+        <a href="https://booking.naver.com/booking/6/bizes/1792180">💚 네이버 예약</a>
+        <a href="https://talk.naver.com/WTB7JG8">💬 네이버 톡톡</a>
+        <a href="https://www.instagram.com/sky_bungee">📸 인스타그램</a>
+        <a href="https://blog.naver.com/skybungee_">📝 블로그</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="bottom-bar">
+  <div class="bottom-bar-inner">
+    <a href="https://talk.naver.com/WTB7JG8" class="bb-talk">💬 네이버 톡톡 문의</a>
+    <a href="https://booking.naver.com/booking/6/bizes/1792180" class="bb-book">📅 체험·특강 예약</a>
+  </div>
+</div>
+
+<script>
+  function filterProg(cat, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.prog-card').forEach(card => {
+      if (cat === 'all' || card.dataset.cat === cat) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+</script>
+</body>
+</html>
