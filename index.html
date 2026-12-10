@@ -41,7 +41,8 @@
   ],
   "sameAs": [
     "https://blog.naver.com/skybungee_",
-    "https://www.instagram.com/sky_bungee"
+    "https://www.instagram.com/sky_bungee/",
+    "https://www.daangn.com/kr/local-profile/%EC%8A%A4%EC%B9%B4%EC%9D%B4-%EB%B2%88%EC%A7%80-%EC%95%A4-%EB%B0%94%EB%A0%88-3p9v7hesfk7s/"
   ]
 }
 </script>
@@ -382,6 +383,27 @@
     margin-top: 10px;
   }
 
+  /* Timetable */
+  .timetable-card {
+    display: block;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 12px;
+    max-width: 620px;
+    margin: 0 auto;
+  }
+  .timetable-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 12px;
+  }
+  @media (max-width: 480px) {
+    .timetable-card { padding: 8px; border-radius: 16px; }
+  }
+
   /* Programs Tabs */
   .tabs {
     display: inline-flex;
@@ -642,6 +664,7 @@
     <nav class="nav-links">
       <a href="#pricing">수강료 안내</a>
       <a href="#programs">수업 안내</a>
+      <a href="#timetable">시간표</a>
       <a href="#first-visit">첫 방문 안내</a>
       <a href="#faq">자주 묻는 질문</a>
       <a href="#location">오시는 길</a>
@@ -810,6 +833,18 @@
     </div>
   </section>
 
+  <!-- TIMETABLE -->
+  <section id="timetable">
+    <div class="sec-head">
+      <div class="sec-kicker">Timetable</div>
+      <h2 class="sec-title">1·2월 수업 시간표</h2>
+      <p class="sec-desc">2027년 1월·2월 수업 시간표입니다. 이미지를 누르면 크게 볼 수 있어요.</p>
+    </div>
+    <a class="timetable-card" href="images/timetable_2027_01_02.png" target="_blank" rel="noopener">
+      <img src="images/timetable_2027_01_02.png" alt="스카이번지앤바레 2027년 1·2월 수업 시간표" loading="lazy">
+    </a>
+  </section>
+
   <!-- DIRECTOR -->
   <section>
     <div class="director-box">
@@ -922,8 +957,9 @@
         <a href="tel:01065569799">📞 전화 걸기</a>
         <a href="https://booking.naver.com/booking/6/bizes/1792180">💚 네이버 예약</a>
         <a href="https://talk.naver.com/WTB7JG8">💬 네이버 톡톡</a>
-        <a href="https://www.instagram.com/sky_bungee">📸 인스타그램</a>
-        <a href="https://blog.naver.com/skybungee_">📝 블로그</a>
+        <a href="https://www.instagram.com/sky_bungee/" target="_blank" rel="noopener">📸 인스타그램</a>
+        <a href="https://blog.naver.com/skybungee_" target="_blank" rel="noopener">📝 블로그</a>
+        <a href="https://www.daangn.com/kr/local-profile/%EC%8A%A4%EC%B9%B4%EC%9D%B4-%EB%B2%88%EC%A7%80-%EC%95%A4-%EB%B0%94%EB%A0%88-3p9v7hesfk7s/" target="_blank" rel="noopener">🥕 당근</a>
       </div>
     </div>
   </section>
